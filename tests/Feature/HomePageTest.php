@@ -25,6 +25,14 @@ it('отдаёт мессенджерам заголовок, описание �
         ->assertSee('/img/logo-mark.png', escape: false);
 });
 
+it('в заголовке главной — услуги и город, чтобы её находили в поиске', function (): void {
+    $site = app(SiteInfo::class);
+
+    $this->get('/')
+        ->assertOk()
+        ->assertSee('<title>Электромонтаж и слаботочные системы в '.$site->cityIn.' — '.$site->companyName.'</title>', escape: false);
+});
+
 // «Для дома» в меню есть с 18.11: частникам — свой раздел /dlya-doma.
 it('главная — для компаний: для кого работаем, без цен и калькулятора в меню', function (): void {
     $this->get('/')
