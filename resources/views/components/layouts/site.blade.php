@@ -80,7 +80,7 @@
                         <img class="logo__mark" src="{{ asset('img/logo-mark.png') }}" alt="" width="42" height="42">
                         <span class="logo__name text-paper">{{ $site->companyName }}<small>электромонтаж</small></span>
                     </a>
-                    <p class="mt-4 max-w-[34ch]">Электромонтаж и слаботочные системы. Находимся в {{ $site->cityIn }}, работаем по всей России.</p>
+                    <p class="mt-4 max-w-[34ch]">Электромонтаж и слаботочные системы — на производствах, в офисах и частных домах. Выезжаем по России.</p>
                 </div>
                 <div>
                     <h4>Услуги</h4>

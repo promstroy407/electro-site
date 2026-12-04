@@ -4,7 +4,7 @@
     /** @var \Illuminate\Support\Collection<int, \App\Models\Project> $projects */
     $chip = 'rounded-full border px-4 py-2 text-sm font-semibold';
 @endphp
-<x-layouts.site title="Наши объекты" description="Выполненные объекты: электромонтаж, пожарная сигнализация, видеонаблюдение, СКУД и СКС.">
+<x-layouts.site title="Наши объекты" description="Объекты, где мы работали: электромонтаж, щиты, освещение, видеонаблюдение, СКУД и СКС.">
     <div class="container-site py-10">
         <h1 class="text-3xl font-extrabold sm:text-4xl">Наши объекты</h1>
         <p class="mt-3 max-w-3xl text-muted">Объекты, где мы выполнили монтаж. Выберите вид работ, чтобы увидеть похожие задачи.</p>

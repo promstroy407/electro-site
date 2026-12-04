@@ -59,3 +59,13 @@ it('показывает на главной услуги для бизнеса 
 it('страницы для частников остаются доступны по прямым ссылкам', function (string $url): void {
     $this->get($url)->assertOk();
 })->with(['/ceny', '/uslugi?dlya=home']);
+
+// 04.12.2026: тексты без шаблонных повторов; пожарную автоматику не продвигаем
+// (лицензии МЧС нет).
+it('главная рассказывает «Кто мы» без повторов и без пожарной автоматики', function (): void {
+    $html = $this->get('/')->assertOk()->assertSee('Кто мы')->getContent();
+
+    expect(mb_strtolower($html))->not->toContain('пожарная автоматика')
+        ->and(mb_substr_count($html, 'по всей России'))->toBeLessThanOrEqual(1)
+        ->and(mb_substr_count($html, 'исполнительн'))->toBeLessThanOrEqual(1);
+});
