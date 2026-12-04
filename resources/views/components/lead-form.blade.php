@@ -10,7 +10,7 @@
 @endphp
 <section id="zayavka" class="scroll-mt-6 rounded-lg border border-line bg-surface p-6 sm:p-8">
     <h2 class="text-2xl font-extrabold">{{ $title }}</h2>
-    <p class="mt-1 text-sm text-muted">Оставьте телефон — перезвоним, уточним объём работ и подготовим смету.</p>
+    <p class="mt-1 text-sm text-muted">Достаточно имени и телефона, остальное уточним по звонку.</p>
 
     @if (session('lead_sent') && session('lead_form') !== 'estimate')
         <div role="status" class="mt-5 rounded-md border border-green-700 bg-green-950/40 px-4 py-3 text-green-200">

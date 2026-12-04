@@ -87,3 +87,12 @@ it('рисует на главной фото первого экрана и и�
         ->assertSee('<path d="M12 22c4 0 7-3 7-7', escape: false)
         ->assertSee('<path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/>', escape: false);
 });
+
+// 04.12.2026: на странице услуги про смету говорилось трижды подряд.
+it('не повторяет на странице услуги обещание сметы', function (): void {
+    $service = Service::factory()->create(['title' => 'Освещение', 'summary' => 'Свет в цехах.', 'body' => 'Монтаж светильников.']);
+
+    $html = $this->get('/uslugi/'.$service->slug)->assertOk()->assertSee('Расскажите про объект')->getContent();
+
+    expect(mb_substr_count(mb_strtolower($html), 'смет'))->toBeLessThanOrEqual(1);
+});
