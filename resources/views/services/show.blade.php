@@ -58,7 +58,7 @@
                         @endforeach
                     </div>
                     <p class="mt-2 text-sm text-muted">
-                        Цены ориентировочные. Точная стоимость — по смете после осмотра.
+                        Это цены «от». Итог зависит от объёма и материалов — назовём его после осмотра или по проекту.
                         <a href="{{ route('prices.index') }}" class="underline">Весь прайс</a>
                     </p>
                 @endif
@@ -79,8 +79,8 @@
             </article>
 
             <aside class="h-fit rounded-lg border border-accent/40 bg-surface p-6 text-paper lg:sticky lg:top-6">
-                <p class="text-lg font-bold">Рассчитаем стоимость</p>
-                <p class="mt-2 text-sm text-paper/75">Оставьте заявку или позвоните — подготовим смету по вашему объекту.</p>
+                <p class="text-lg font-bold">Нужна эта работа?</p>
+                <p class="mt-2 text-sm text-paper/75">Расскажите про объект — посчитаем.</p>
                 <a href="#zayavka" class="btn-accent mt-5 w-full">Оставить заявку</a>
                 @if ($site->phone !== '')
                     <a href="tel:{{ $site->phoneHref() }}" class="mt-3 block text-center text-lg font-bold">{{ $site->phone }}</a>
