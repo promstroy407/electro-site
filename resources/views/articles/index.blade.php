@@ -1,7 +1,7 @@
 @php /** @var list<\App\Support\Article> $articles */ @endphp
 <x-layouts.site
     title="Статьи об электрике и слаботочных системах"
-    description="Статьи об электромонтаже, кабеле, пожарной сигнализации, видеонаблюдении, СКУД и СКС."
+    description="Статьи об электромонтаже, кабеле, щитах, видеонаблюдении, СКУД и СКС."
     active="articles"
 >
     <section class="page-head">

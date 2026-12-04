@@ -1,7 +1,7 @@
 @php /** @var \Illuminate\Support\Collection<int, \App\Models\Service> $directions */ @endphp
 <x-layouts.site
     title="Цены на электромонтаж и слаботочные системы"
-    description="Цены на электромонтажные работы, пожарную сигнализацию, видеонаблюдение, СКУД и СКС. Точная стоимость — по смете."
+    description="Цены на электромонтаж, видеонаблюдение, СКУД и СКС. Точная стоимость — по смете."
     active="prices"
 >
     <section class="page-head">

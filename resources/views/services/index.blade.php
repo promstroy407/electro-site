@@ -13,7 +13,7 @@
         <div class="wrap">
             <nav class="crumbs" aria-label="Путь"><a href="{{ route('home') }}">Главная</a><span>/</span><span>Услуги</span></nav>
             <h1>Услуги</h1>
-            <p class="lead">Электромонтаж и слаботочные системы одной командой: от кабельной трассы до сдачи объекта с документацией.</p>
+            <p class="lead">Все направления с ценами «от». Откройте нужное — там состав работ и объекты, где мы это делали.</p>
             <nav class="filters mt-8 !mb-0" aria-label="Для кого">
                 @foreach ($tabs as $tab)
                     <a

@@ -14,7 +14,7 @@ it('показывает раздел для дома с преимуществ�
         ->assertSee('<h1 class="h2">Электрик для квартиры и частного дома</h1>', escape: false)
         ->assertSee('<title>Электрик в '.app(SiteInfo::class)->cityIn.' — электромонтаж в квартире и доме', escape: false)
         ->assertSee('Своя бригада, без посредников')
-        ->assertSee('Штробим с пылесосом')
+        ->assertSee('режем стены с пылесосом')
         ->assertSee('Как проходит работа')
         ->assertSee('Будет ли грязь?')
         ->assertSee('href="'.route('calculator').'"', escape: false)
