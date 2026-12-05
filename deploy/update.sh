@@ -16,7 +16,12 @@ main() {
         flock -n 9 || { echo "Обновление уже идёт"; exit 0; }
 
         git fetch --quiet origin main
-        if [ "${1:-}" != "--force" ] && [ "$(git rev-parse HEAD)" = "$(git rev-parse origin/main)" ]; then
+        # Пропускаем, только если эта версия уже успешно выкачена. Код
+        # скачивается до сборки, поэтому без отметки об успехе упавшее
+        # обновление больше не повторялось бы (так было 05.12.2026).
+        if [ "${1:-}" != "--force" ] \
+            && [ "$(git rev-parse HEAD)" = "$(git rev-parse origin/main)" ] \
+            && [ "$(cat .deployed-sha 2>/dev/null)" = "$(git rev-parse HEAD)" ]; then
             exit 0
         fi
 
@@ -38,7 +43,12 @@ main() {
         echo "==> Создан ключ IndexNow"
     fi
 
-    "${compose[@]}" build --pull
+    # Свежие базовые образы берём с Docker Hub, но он из России отвечает
+    # не всегда. Не ответил — собираем из уже скачанных, сайт обновится.
+    if ! "${compose[@]}" build --pull; then
+        echo "[внимание] Docker Hub не ответил, собираю из скачанных ранее образов" >&2
+        "${compose[@]}" build
+    fi
     "${compose[@]}" up -d pgsql redis
     "${compose[@]}" run --rm app php artisan migrate --force
     "${compose[@]}" run --rm app php artisan db:seed --class='Database\Seeders\ContentSeeder' --force
@@ -51,6 +61,7 @@ main() {
     for _ in $(seq 1 30); do
         if "${compose[@]}" exec -T web wget -qO- http://127.0.0.1:8080/up >/dev/null 2>&1; then
             echo "==> Готово: $(git rev-parse --short HEAD)"
+            git rev-parse HEAD > .deployed-sha
             docker image prune -f >/dev/null
             # Сбой отправки не ломает обновление: адреса уйдут в следующий раз.
             "${compose[@]}" exec -T app php artisan seo:indexnow \
