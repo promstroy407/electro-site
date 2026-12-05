@@ -111,8 +111,9 @@ it('в шапке страницы услуги показывает перву�
 
     $this->get('/uslugi/'.$child->slug)
         ->assertOk()
-        ->assertSee('от 2'.$nbsp.'550'.$nbsp.'₽ / м', escape: false)
-        ->assertDontSee('от 750'.$nbsp.'₽', escape: false);
+        // Шапка — первая строка прайса, а не минимум (750 ₽ есть только в таблице ниже).
+        ->assertSee('<p class="text-lg font-bold text-accent">от 2'.$nbsp.'550'.$nbsp.'₽ / м</p>', escape: false)
+        ->assertDontSee('<p class="text-lg font-bold text-accent">от 750', escape: false);
 });
 
 it('в шапке направления оставляет минимальную цену его услуг', function () use ($nbsp): void {
@@ -121,7 +122,9 @@ it('в шапке направления оставляет минимальну
     PriceItem::factory()->forService($child)->create(['price_kopecks' => 255_000, 'unit' => PriceUnit::Piece, 'sort_order' => 10]);
     PriceItem::factory()->forService($child)->create(['price_kopecks' => 75_000, 'unit' => PriceUnit::Piece, 'sort_order' => 20]);
 
-    $this->get('/uslugi/'.$direction->slug)->assertOk()->assertSee('от 750'.$nbsp.'₽', escape: false);
+    $this->get('/uslugi/'.$direction->slug)
+        ->assertOk()
+        ->assertSee('<p class="text-lg font-bold text-accent">от 750'.$nbsp.'₽</p>', escape: false);
 });
 
 it('берёт цену за метр, если других цен у услуги нет', function () use ($nbsp): void {
