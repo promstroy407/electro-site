@@ -83,6 +83,11 @@ final class GalleryPhotoForm
                         ->label('Показывать на сайте')
                         ->default(true),
 
+                    Toggle::make('is_about_video')
+                        ->label('Ролик «Кто мы» на главной')
+                        ->helperText('Только для видео. Показывается в блоке «Кто мы» с подписью «Видео создано с помощью ИИ» и не попадает в фото с объектов.')
+                        ->default(false),
+
                     TextInput::make('sort_order')
                         ->label('Порядок')
                         ->helperText('Меньше — выше.')
