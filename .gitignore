@@ -26,3 +26,6 @@ Thumbs.db
 /public/css/filament
 /public/js/filament
 /public/fonts/filament
+
+# Отметка сервера: какая версия успешно выкачена (deploy/update.sh)
+/.deployed-sha
