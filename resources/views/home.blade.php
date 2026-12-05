@@ -107,10 +107,20 @@
 
     <section class="band band--paper" id="o-nas">
         <div class="wrap about">
-            <div class="about__photo">
-                <img src="{{ asset('img/about.jpg') }}" alt="Шкаф управления оборудованием цеха, собранный нашими монтажниками" loading="lazy">
-                <div class="about__badge"><b>Наш объект:</b> шкаф управления оборудованием цеха сортировки</div>
-            </div>
+            @if ($aboutVideo !== null)
+                <figure class="about__video">
+                    <video controls playsinline preload="metadata"
+                        src="{{ $files->url($aboutVideo->path) }}"
+                        @if ($aboutVideo->poster_path) poster="{{ $files->url($aboutVideo->poster_path) }}" @endif
+                        aria-label="{{ $aboutVideo->caption }}"></video>
+                    <figcaption>Видео создано с помощью ИИ</figcaption>
+                </figure>
+            @else
+                <div class="about__photo">
+                    <img src="{{ asset('img/about.jpg') }}" alt="Шкаф управления оборудованием цеха, собранный нашими монтажниками" loading="lazy">
+                    <div class="about__badge"><b>Наш объект:</b> шкаф управления оборудованием цеха сортировки</div>
+                </div>
+            @endif
             <div>
                 <span class="eyebrow">О компании</span>
                 <h2 class="h2">Кто мы</h2>

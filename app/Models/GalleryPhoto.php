@@ -27,6 +27,7 @@ use Illuminate\Database\Eloquent\Model;
  * @property string|null $place
  * @property Audience $audience
  * @property bool $is_published
+ * @property bool $is_about_video
  * @property int $sort_order
  * @property CarbonImmutable|null $created_at
  * @property CarbonImmutable|null $updated_at
@@ -47,6 +48,7 @@ class GalleryPhoto extends Model
         'place',
         'audience',
         'is_published',
+        'is_about_video',
         'sort_order',
     ];
 
@@ -55,6 +57,7 @@ class GalleryPhoto extends Model
         'kind' => 'photo',
         'audience' => 'business',
         'is_published' => true,
+        'is_about_video' => false,
         'sort_order' => 0,
     ];
 
@@ -68,6 +71,7 @@ class GalleryPhoto extends Model
             'category' => PhotoCategory::class,
             'audience' => Audience::class,
             'is_published' => 'boolean',
+            'is_about_video' => 'boolean',
             'sort_order' => 'integer',
         ];
     }

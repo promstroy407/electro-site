@@ -37,6 +37,15 @@ class GalleryPhotoFactory extends Factory
         return $this->state(['audience' => $audience]);
     }
 
+    /** Ролик «Кто мы» для главной (вид «видео» observer ставит по расширению .mp4). */
+    public function aboutVideo(): static
+    {
+        return $this->state([
+            'path' => 'gallery/kto-my-'.fake()->unique()->numberBetween(1, 999999).'.mp4',
+            'is_about_video' => true,
+        ]);
+    }
+
     public function unpublished(): static
     {
         return $this->state(['is_published' => false]);

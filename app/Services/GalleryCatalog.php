@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Services;
 
 use App\Enums\Audience;
+use App\Enums\MediaKind;
 use App\Enums\PhotoCategory;
 use App\Models\GalleryPhoto;
 use Illuminate\Database\Eloquent\Collection;
@@ -22,7 +23,8 @@ final readonly class GalleryCatalog
      */
     public function photos(?int $limit = null, ?Audience $audience = null): Collection
     {
-        $query = GalleryPhoto::query()->published()->ordered();
+        // Ролик «Кто мы» снят нейросетью — среди фото с объектов ему не место.
+        $query = GalleryPhoto::query()->published()->where('is_about_video', false)->ordered();
 
         if ($audience !== null) {
             $query->for($audience);
@@ -33,6 +35,19 @@ final readonly class GalleryCatalog
         }
 
         return $query->get();
+    }
+
+    /**
+     * Ролик «Кто мы» для главной: последний опубликованный видеофайл с отметкой.
+     */
+    public function aboutVideo(): ?GalleryPhoto
+    {
+        return GalleryPhoto::query()
+            ->published()
+            ->where('is_about_video', true)
+            ->where('kind', MediaKind::Video->value)
+            ->latest('id')
+            ->first();
     }
 
     /**

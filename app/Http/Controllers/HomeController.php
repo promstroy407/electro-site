@@ -42,6 +42,7 @@ final readonly class HomeController
             'placeCards' => $this->gallery->placeCards($photos),
             'articles' => array_slice($this->articles->all(), 0, 3),
             'partners' => $this->partners->list(limit: self::HOME_PARTNERS),
+            'aboutVideo' => $this->gallery->aboutVideo(),
         ]);
     }
 }
