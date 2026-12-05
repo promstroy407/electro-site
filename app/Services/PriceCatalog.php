@@ -115,6 +115,20 @@ final readonly class PriceCatalog
         $service->children->load(['priceItems' => $published]);
     }
 
+    /**
+     * Цена в шапке страницы услуги (решение владельца 05.12): первая строка
+     * её собственного прайса — по ней понятно, сколько стоит главная работа.
+     * У направления и услуги без своего прайса — null, там шапка «от» по priceFromLoaded.
+     */
+    public function headlineLoaded(Service $service): ?PriceItem
+    {
+        if ($service->parent_id === null) {
+            return null;
+        }
+
+        return $service->priceItems->first();
+    }
+
     /** «Цена от» по уже загруженным позициям услуги и её детей (правило — как в pricesFrom). */
     public function priceFromLoaded(Service $service): ?int
     {

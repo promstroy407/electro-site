@@ -100,7 +100,28 @@ it('показывает «от» по цене за штуку, а не за м
     PriceItem::factory()->forService($child)->create(['price_kopecks' => 30_000, 'unit' => PriceUnit::Piece]);
 
     $this->get('/uslugi')->assertSee('от 300'.$nbsp.'₽')->assertDontSee('от 30'.$nbsp.'₽');
-    $this->get('/uslugi/'.$child->slug)->assertSee('от 300'.$nbsp.'₽');
+});
+
+it('в шапке страницы услуги показывает первую строку её прайса с единицей', function () use ($nbsp): void {
+    $direction = Service::factory()->create();
+    $child = Service::factory()->childOf($direction)->create();
+    PriceItem::factory()->forService($child)->create(['price_kopecks' => 75_000, 'unit' => PriceUnit::Piece, 'sort_order' => 70]);
+    PriceItem::factory()->forService($child)->create(['price_kopecks' => 255_000, 'unit' => PriceUnit::Meter, 'sort_order' => 10]);
+    PriceItem::factory()->forService($child)->unpublished()->create(['price_kopecks' => 100, 'sort_order' => 1]);
+
+    $this->get('/uslugi/'.$child->slug)
+        ->assertOk()
+        ->assertSee('от 2'.$nbsp.'550'.$nbsp.'₽ / м', escape: false)
+        ->assertDontSee('от 750'.$nbsp.'₽', escape: false);
+});
+
+it('в шапке направления оставляет минимальную цену его услуг', function () use ($nbsp): void {
+    $direction = Service::factory()->create();
+    $child = Service::factory()->childOf($direction)->create();
+    PriceItem::factory()->forService($child)->create(['price_kopecks' => 255_000, 'unit' => PriceUnit::Piece, 'sort_order' => 10]);
+    PriceItem::factory()->forService($child)->create(['price_kopecks' => 75_000, 'unit' => PriceUnit::Piece, 'sort_order' => 20]);
+
+    $this->get('/uslugi/'.$direction->slug)->assertOk()->assertSee('от 750'.$nbsp.'₽', escape: false);
 });
 
 it('берёт цену за метр, если других цен у услуги нет', function () use ($nbsp): void {
