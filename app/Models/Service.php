@@ -30,6 +30,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  * @property bool $is_published
  * @property string|null $meta_title
  * @property string|null $meta_description
+ * @property string|null $meta_keywords
  * @property CarbonImmutable|null $created_at
  * @property CarbonImmutable|null $updated_at
  * @property-read Service|null $parent
@@ -55,6 +56,7 @@ class Service extends Model
         'is_published',
         'meta_title',
         'meta_description',
+        'meta_keywords',
     ];
 
     /** @var array<string, mixed> */

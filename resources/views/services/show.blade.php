@@ -19,6 +19,7 @@
 <x-layouts.site
     :title="$service->meta_title ?: $service->title"
     :description="$service->meta_description ?: $service->summary"
+    :keywords="$service->meta_keywords"
 >
     <div class="container-site py-10">
         <nav class="text-sm text-muted" aria-label="Навигация">

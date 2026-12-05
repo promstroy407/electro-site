@@ -39,3 +39,21 @@ it('кладёт файл подтверждения прав на сайт дл
     expect(file_get_contents(public_path('9d741e8e3a8b24885b96687c2f77a48b0e51d3d0.html')))
         ->toContain('800cf3c3b51667db820cf9b0dfbaa9175644c823');
 });
+
+it('выводит ключевые слова услуги в метатег keywords, а без них тега нет', function (): void {
+    Service::factory()->create(['slug' => 's-klyuchami', 'meta_keywords' => 'троллейный шинопровод, замена троллеев']);
+    Service::factory()->create(['slug' => 'bez-klyuchey', 'meta_keywords' => null]);
+
+    $this->get('/uslugi/s-klyuchami')
+        ->assertOk()
+        ->assertSee('<meta name="keywords" content="троллейный шинопровод, замена троллеев">', escape: false);
+    $this->get('/uslugi/bez-klyuchey')
+        ->assertOk()
+        ->assertDontSee('name="keywords"', escape: false);
+});
+
+it('выводит ключевые слова статьи из её файла', function (): void {
+    $this->get('/stati/kak-vybrat-kabel')
+        ->assertOk()
+        ->assertSee('<meta name="keywords" content="кабель для проводки в квартире,', escape: false);
+});
