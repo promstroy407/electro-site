@@ -28,6 +28,7 @@ function validServiceData(array $overrides = []): array
         'body' => 'Подробное описание',
         'meta_title' => null,
         'meta_description' => null,
+        'meta_keywords' => null,
         'icon' => ServiceIcon::Video->value,
     ], $overrides);
 }
@@ -126,6 +127,7 @@ describe('создание и правка', function (): void {
         'кратко длиннее колонки' => [['summary' => str_repeat('я', 301)], ['summary' => 'max']],
         'заголовок SEO длиннее колонки' => [['meta_title' => str_repeat('я', 71)], ['meta_title' => 'max']],
         'описание SEO длиннее колонки' => [['meta_description' => str_repeat('я', 161)], ['meta_description' => 'max']],
+        'ключевые слова длиннее колонки' => [['meta_keywords' => str_repeat('я', 256)], ['meta_keywords' => 'max']],
         'несуществующее направление' => [['parent_id' => 999999], ['parent_id']],
     ]);
 

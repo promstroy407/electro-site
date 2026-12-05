@@ -122,6 +122,12 @@ final class ServiceForm
                         ->label('Описание для поисковиков')
                         ->rows(2)
                         ->maxLength(160),
+
+                    Textarea::make('meta_keywords')
+                        ->label('Ключевые слова')
+                        ->helperText('Через запятую: как клиенты ищут эту услугу. Учитывает Яндекс, Google — нет.')
+                        ->rows(2)
+                        ->maxLength(255),
                 ]),
         ]);
     }

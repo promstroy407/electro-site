@@ -1,6 +1,7 @@
 @props([
     'title' => null,
     'description' => null,
+    'keywords' => null,
     'active' => null,
 ])
 @inject('structured', \App\Services\StructuredData::class)
@@ -24,6 +25,9 @@
     <title>{{ $pageTitle }}</title>
     @php $shareDescription = $description ?: 'Электромонтаж и слаботочные системы под ключ. '.$site->city.', работаем по всей России.'; @endphp
     <meta name="description" content="{{ $shareDescription }}">
+    @if (filled($keywords))
+        <meta name="keywords" content="{{ $keywords }}">
+    @endif
     {{-- Превью ссылки в мессенджерах и соцсетях: заголовок, описание, картинка. --}}
     <meta property="og:type" content="website">
     <meta property="og:locale" content="ru_RU">

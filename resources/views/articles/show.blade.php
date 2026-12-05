@@ -13,7 +13,7 @@
         [$article->title, route('articles.show', $article->slug)],
     ])" />
 @endpush
-<x-layouts.site :title="$article->seoTitle" :description="$article->seoDescription" active="articles">
+<x-layouts.site :title="$article->seoTitle" :description="$article->seoDescription" :keywords="$article->keywords" active="articles">
     <section class="page-head">
         <div class="wrap">
             <nav class="crumbs" aria-label="Путь">
