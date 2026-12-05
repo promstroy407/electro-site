@@ -46,6 +46,7 @@ final readonly class ServiceController
             'service' => $service,
             'bodyHtml' => $this->markdown->toHtml($service->body),
             'priceFrom' => $this->prices->priceFromLoaded($service),
+            'headlinePrice' => $this->prices->headlineLoaded($service),
             'projects' => $this->projects->list($service, 3),
             'directions' => $this->catalog->directions(),
         ]);

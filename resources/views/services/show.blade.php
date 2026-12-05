@@ -3,6 +3,7 @@
     /** @var \Illuminate\Support\HtmlString $bodyHtml */
     /** @var \Illuminate\Support\Collection<int, \App\Models\Service> $directions */
     /** @var int|null $priceFrom */
+    /** @var \App\Models\PriceItem|null $headlinePrice */
     /** @var \Illuminate\Support\Collection<int, \App\Models\Project> $projects */
     $priceGroups = collect([$service, ...$service->children])->filter(fn ($s) => $s->priceItems->isNotEmpty());
     $crumbs = [['Главная', route('home')], ['Услуги', route('services.index')]];
@@ -35,8 +36,10 @@
                 <h1 class="text-3xl font-extrabold sm:text-4xl">{{ $service->title }}</h1>
                 <div class="mt-3 flex flex-wrap items-center gap-3">
                     <p class="inline-block rounded bg-surface px-2 py-1 text-xs font-semibold text-muted">{{ $service->audience->label() }}</p>
-                    @if ($priceFrom !== null)
-                        @inject('rubles', \App\Services\RubleFormatter::class)
+                    @inject('rubles', \App\Services\RubleFormatter::class)
+                    @if ($headlinePrice !== null)
+                        <p class="text-lg font-bold text-accent">от {{ $rubles->format($headlinePrice->price_kopecks) }} / {{ $headlinePrice->unit->short() }}</p>
+                    @elseif ($priceFrom !== null)
                         <p class="text-lg font-bold text-accent">от {{ $rubles->format($priceFrom) }}</p>
                     @endif
                 </div>
