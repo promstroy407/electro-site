@@ -73,6 +73,5 @@ cat <<DONE
 
 Сайт запущен. Осталось создать вход в админку:
   docker compose --env-file .env -f deploy/compose.yaml exec app php artisan admin:create ВАША_ПОЧТА
-И включить недельную копию на почту и Яндекс Диск:
-  deploy/offsite-setup.sh
+Резервные копии — программа «Резерв»: README в github.com/promstroy407/rezerv.
 DONE
