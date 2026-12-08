@@ -9,7 +9,7 @@
     description="Фото и видео электромонтажных работ: электрощитовые, ВРУ, кабельные трассы, освещение, шкафы управления."
     active="gallery"
 >
-    <section class="page-head">
+    <section class="page-head photo-head">
         <div class="wrap">
             <nav class="crumbs" aria-label="Путь"><a href="{{ route('home') }}">Главная</a><span>/</span><span>Фото объектов</span></nav>
             <h1>Реальные фото с наших объектов</h1>

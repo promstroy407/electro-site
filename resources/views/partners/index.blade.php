@@ -11,7 +11,7 @@
     :description="'Строительные компании, с которыми работает '.$site->companyName.' на объектах.'"
     active="partners"
 >
-    <section class="page-head">
+    <section class="page-head photo-head">
         <div class="wrap">
             <nav class="crumbs" aria-label="Путь"><a href="{{ route('home') }}">Главная</a><span>/</span><span>Партнёры</span></nav>
             <h1>Наши партнёры</h1>

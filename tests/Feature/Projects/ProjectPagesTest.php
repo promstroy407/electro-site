@@ -31,6 +31,17 @@ it('фильтрует объекты по направлению, учитыв�
         ->assertSee('Объект с камерами');
 });
 
+it('показывает в фильтре только виды работ, по которым есть объекты', function (): void {
+    $video = Service::factory()->create(['title' => 'Видеонаблюдение']);
+    $security = Service::factory()->create(['title' => 'Охранная сигнализация']);
+    Project::factory()->create()->services()->attach($video);
+
+    $this->get('/obekty')
+        ->assertOk()
+        ->assertSee('/obekty?rabota='.$video->slug, escape: false)
+        ->assertDontSee('/obekty?rabota='.$security->slug, escape: false);
+});
+
 it('показывает на карточке только опубликованные метки услуг', function (): void {
     $shown = Service::factory()->create(['title' => 'Монтаж СКУД']);
     $hidden = Service::factory()->unpublished()->create(['title' => 'Скрытая работа']);

@@ -1286,6 +1286,32 @@
     padding-block: 64px 48px;
   }
 
+  /* Та же фотография, что на первом экране главной, — в шапке разделов. */
+  .photo-head {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+  }
+
+  .photo-head::before,
+  .photo-head::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  .photo-head::before {
+    z-index: -2;
+    background: url('/img/hero.jpg') center / cover no-repeat;
+    opacity: 0.38;
+  }
+
+  .photo-head::after {
+    z-index: -1;
+    background: linear-gradient(90deg, #101318 18%, rgba(16, 19, 24, 0.55) 60%, rgba(16, 19, 24, 0.2));
+  }
+
   .crumbs {
     font-size: 14px;
     color: var(--muted-dark);

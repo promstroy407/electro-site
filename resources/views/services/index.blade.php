@@ -9,7 +9,7 @@
     ];
 @endphp
 <x-layouts.site title="Услуги" description="Электромонтажные работы и слаботочные системы: полный перечень услуг." active="services">
-    <section class="page-head">
+    <section class="page-head photo-head">
         <div class="wrap">
             <nav class="crumbs" aria-label="Путь"><a href="{{ route('home') }}">Главная</a><span>/</span><span>Услуги</span></nav>
             <h1>Услуги</h1>

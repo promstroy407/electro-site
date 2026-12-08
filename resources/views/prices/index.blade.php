@@ -4,7 +4,7 @@
     description="Цены на электромонтаж, видеонаблюдение, СКУД и СКС. Точная стоимость — по смете."
     active="prices"
 >
-    <section class="page-head">
+    <section class="page-head photo-head">
         <div class="wrap">
             <nav class="crumbs" aria-label="Путь"><a href="{{ route('home') }}">Главная</a><span>/</span><span>Цены</span></nav>
             <h1>Цены</h1>
