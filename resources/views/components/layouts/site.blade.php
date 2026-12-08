@@ -25,6 +25,8 @@
     <title>{{ $pageTitle }}</title>
     @php $shareDescription = $description ?: 'Электромонтаж и слаботочные системы под ключ. '.$site->city.', работаем по всей России.'; @endphp
     <meta name="description" content="{{ $shareDescription }}">
+    {{-- Главный адрес страницы — без меток вроде ?utm_source, чтобы поисковик не плодил дубли. --}}
+    <link rel="canonical" href="{{ url()->current() }}">
     @if (filled($keywords))
         <meta name="keywords" content="{{ $keywords }}">
     @endif

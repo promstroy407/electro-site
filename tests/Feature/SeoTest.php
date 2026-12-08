@@ -57,3 +57,13 @@ it('выводит ключевые слова статьи из её файла
         ->assertOk()
         ->assertSee('<meta name="keywords" content="кабель для проводки в квартире,', escape: false);
 });
+
+it('указывает главный адрес страницы без меток в ссылке', function (): void {
+    $this->get('/ceny?utm_source=vk&utm_campaign=test')
+        ->assertOk()
+        ->assertSee('<link rel="canonical" href="http://localhost/ceny">', escape: false);
+
+    $this->get('/')
+        ->assertOk()
+        ->assertSee('<link rel="canonical" href="http://localhost">', escape: false);
+});
