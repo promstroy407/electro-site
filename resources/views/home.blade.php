@@ -108,11 +108,16 @@
     <section class="band band--paper" id="o-nas">
         <div class="wrap about">
             @if ($aboutVideo !== null)
-                <figure class="about__video">
-                    <video controls playsinline preload="metadata"
-                        src="{{ $files->url($aboutVideo->path) }}"
-                        @if ($aboutVideo->poster_path) poster="{{ $files->url($aboutVideo->poster_path) }}" @endif
-                        aria-label="{{ $aboutVideo->caption }}"></video>
+                {{-- Ролик крутится сам и без звука (браузеры иначе не дают запустить),
+                     звук посетитель включает кнопкой. --}}
+                <figure class="about__video" data-about-video>
+                    <div class="about__frame">
+                        <video autoplay muted loop playsinline preload="metadata"
+                            src="{{ $files->url($aboutVideo->path) }}"
+                            @if ($aboutVideo->poster_path) poster="{{ $files->url($aboutVideo->poster_path) }}" @endif
+                            aria-label="{{ $aboutVideo->caption }}"></video>
+                        <button type="button" class="about__sound" data-sound aria-pressed="false">Включить звук</button>
+                    </div>
                     <figcaption>Видео создано с помощью ИИ</figcaption>
                 </figure>
             @else
