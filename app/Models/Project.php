@@ -92,9 +92,6 @@ class Project extends Model
     }
 
     /**
-     * @param  Builder<Project>  $query
-     */
-    /**
      * «Город, год» для подписи — без пустых частей; пусто, если нет ни того, ни другого.
      */
     public function placeAndYear(): string
@@ -105,6 +102,9 @@ class Project extends Model
         ));
     }
 
+    /**
+     * @param  Builder<Project>  $query
+     */
     public function scopeOrdered(Builder $query): void
     {
         $query->orderByDesc('year')->orderBy('sort_order')->orderByDesc('id');
