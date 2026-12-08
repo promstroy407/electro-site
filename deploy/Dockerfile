@@ -55,4 +55,5 @@ CMD ["deploy/start-app.sh"]
 
 FROM caddy:2-alpine AS web
 COPY deploy/Caddyfile /etc/caddy/Caddyfile
+COPY deploy/caddy-sites /etc/caddy/sites
 COPY --from=app /var/www/html/public /var/www/html/public

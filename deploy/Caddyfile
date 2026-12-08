@@ -38,6 +38,9 @@ www.{$SITE_DOMAIN} {
 	import site
 }
 
+# Другие сайты этого сервера (CADDY_SITES в .env, по умолчанию — никаких).
+import sites/{$CADDY_SITES}.caddy
+
 # Внутренняя проверка «сайт отвечает» для deploy/update.sh: наружу не открыт.
 :8080 {
 	bind 127.0.0.1

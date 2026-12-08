@@ -45,12 +45,16 @@ services:
         environment:
             SITE_DOMAIN: '${SITE_DOMAIN:?Задайте SITE_DOMAIN в .env}'
             ACME_EMAIL: '${ACME_EMAIL:?Задайте ACME_EMAIL в .env}'
+            # Другие сайты этого сервера, которые Caddy отдаёт по общей
+            # сети es12-edge: файл deploy/caddy-sites/<имя>.caddy.
+            CADDY_SITES: '${CADDY_SITES:-none}'
         volumes:
             - storage:/var/www/html/storage:ro
             - caddy-data:/data
             - caddy-config:/config
         networks:
             - internal
+            - edge
         depends_on:
             - app
 
@@ -86,6 +90,10 @@ services:
 
 networks:
     internal:
+    # Общая сеть с другими сайтами на этом сервере (uvlazhnim.ru): их Caddy
+    # подключаются к ней, а наружу на 80/443 смотрит только наш.
+    edge:
+        name: es12-edge
 
 volumes:
     storage:
