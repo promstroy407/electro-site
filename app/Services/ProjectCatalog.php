@@ -9,6 +9,7 @@ use App\Models\Service;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Support\Collection as SupportCollection;
 
 /**
  * Портфолио для публичной части: только опубликованные объекты,
@@ -35,6 +36,20 @@ final class ProjectCatalog
         }
 
         return $query->get();
+    }
+
+    /**
+     * Направления, по которым есть хотя бы один опубликованный объект, —
+     * чтобы фильтр «Вид работ» не вёл на пустую страницу.
+     *
+     * @template TKey of array-key
+     *
+     * @param  SupportCollection<TKey, Service>  $directions
+     * @return SupportCollection<TKey, Service>
+     */
+    public function directionsWithProjects(SupportCollection $directions): SupportCollection
+    {
+        return $directions->filter(fn (Service $direction): bool => $this->list($direction, 1)->isNotEmpty());
     }
 
     public function findPublished(string $slug): ?Project

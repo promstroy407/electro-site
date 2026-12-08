@@ -4,7 +4,7 @@
     description="Предварительный расчёт стоимости электромонтажа, видеонаблюдения и сигнализации по площади объекта. Точная цена — в смете после осмотра."
     active="calculator"
 >
-    <section class="page-head">
+    <section class="page-head photo-head">
         <div class="wrap">
             <nav class="crumbs" aria-label="Путь"><a href="{{ route('home') }}">Главная</a><span>/</span><span>Калькулятор</span></nav>
             <h1>Сколько стоит электрика на вашем объекте</h1>

@@ -4,7 +4,7 @@
     description="Статьи об электромонтаже, кабеле, щитах, видеонаблюдении, СКУД и СКС."
     active="articles"
 >
-    <section class="page-head">
+    <section class="page-head photo-head">
         <div class="wrap">
             <nav class="crumbs" aria-label="Путь"><a href="{{ route('home') }}">Главная</a><span>/</span><span>Статьи</span></nav>
             <h1>Статьи об электрике и слаботочных системах</h1>

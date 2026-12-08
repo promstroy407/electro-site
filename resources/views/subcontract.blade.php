@@ -44,7 +44,7 @@
     active="subcontract"
     :description="'Берём на субподряд электромонтаж и слаботочные системы: работаем по проекту и графику генподрядчика, до 30 монтажников на объекте, сдача с исполнительной документацией. '.$site->city.', выезд по всей России.'"
 >
-    <section class="band band--dark">
+    <section class="band band--dark photo-head">
         <div class="wrap">
             <div class="section-head">
                 <span class="eyebrow">Для генподрядчиков и застройщиков</span>

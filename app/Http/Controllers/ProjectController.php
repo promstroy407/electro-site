@@ -27,6 +27,7 @@ final readonly class ProjectController
 
         return view('projects.index', [
             'directions' => $directions,
+            'filterDirections' => $this->projects->directionsWithProjects($directions),
             'active' => $active,
             'projects' => $this->projects->list($active),
         ]);

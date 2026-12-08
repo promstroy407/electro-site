@@ -46,7 +46,7 @@
     active="for-home"
     :description="'Электрик в '.$site->cityIn.': замена проводки, щит, розетки и свет, электрика под ключ в квартире и частном доме. Своя бригада, смета до начала работ, гарантия 2 года.'"
 >
-    <section class="band band--dark">
+    <section class="band band--dark photo-head">
         <div class="wrap">
             <div class="section-head">
                 <span class="eyebrow">Для квартир и частных домов</span>
