@@ -539,6 +539,38 @@
     border-color: var(--accent);
   }
 
+  /* Карточка с фото направления фоном: фото приглушено, текст читается. */
+  .svc--photo {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+  }
+
+  .svc--photo::before,
+  .svc--photo::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  .svc--photo::before {
+    z-index: -2;
+    background: var(--svc-photo) center / cover no-repeat;
+    opacity: 0.45;
+    transition: opacity 0.2s, transform 0.4s;
+  }
+
+  .svc--photo::after {
+    z-index: -1;
+    background: linear-gradient(180deg, rgba(16, 19, 24, 0.7) 0%, rgba(16, 19, 24, 0.88) 55%, var(--card) 100%);
+  }
+
+  .svc--photo:hover::before {
+    opacity: 0.6;
+    transform: scale(1.03);
+  }
+
   .svc__icon {
     width: 48px;
     height: 48px;

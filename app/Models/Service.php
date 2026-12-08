@@ -6,8 +6,10 @@ namespace App\Models;
 
 use App\Enums\Audience;
 use App\Enums\ServiceIcon;
+use App\Observers\ServiceObserver;
 use Carbon\CarbonImmutable;
 use Database\Factories\ServiceFactory;
+use Illuminate\Database\Eloquent\Attributes\ObservedBy;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -26,6 +28,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  * @property string|null $body
  * @property Audience $audience
  * @property ServiceIcon|null $icon
+ * @property string|null $cover_path
  * @property int $sort_order
  * @property bool $is_published
  * @property string|null $meta_title
@@ -38,6 +41,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  * @property-read \Illuminate\Database\Eloquent\Collection<int, PriceItem> $priceItems
  * @property-read \Illuminate\Database\Eloquent\Collection<int, Project> $projects
  */
+#[ObservedBy(ServiceObserver::class)]
 class Service extends Model
 {
     /** @use HasFactory<ServiceFactory> */
@@ -52,6 +56,7 @@ class Service extends Model
         'body',
         'audience',
         'icon',
+        'cover_path',
         'sort_order',
         'is_published',
         'meta_title',
