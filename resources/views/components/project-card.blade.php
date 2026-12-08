@@ -2,9 +2,9 @@
 @php /** @var \App\Models\Project $project */ @endphp
 @inject('photos', \App\Services\ProjectPhotos::class)
 <article class="flex flex-col overflow-hidden rounded-lg border border-line bg-surface">
-    <a href="{{ route('projects.show', $project->slug) }}" class="block aspect-[4/3] bg-ink" tabindex="-1" aria-hidden="true">
+    <a href="{{ route('projects.show', $project->slug) }}" class="relative block aspect-[4/3] overflow-hidden bg-ink" tabindex="-1" aria-hidden="true">
         @if ($project->coverPath() !== null)
-            <img src="{{ $photos->url($project->coverPath()) }}" alt="" loading="lazy" class="h-full w-full object-cover">
+            <img src="{{ $photos->url($project->coverPath()) }}" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover">
         @else
             <x-icons.obshchee class="m-auto h-full w-16 text-muted" />
         @endif
