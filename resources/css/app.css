@@ -557,17 +557,17 @@
   .svc--photo::before {
     z-index: -2;
     background: var(--svc-photo) center / cover no-repeat;
-    opacity: 0.45;
+    opacity: 0.8;
     transition: opacity 0.2s, transform 0.4s;
   }
 
   .svc--photo::after {
     z-index: -1;
-    background: linear-gradient(180deg, rgba(16, 19, 24, 0.7) 0%, rgba(16, 19, 24, 0.88) 55%, var(--card) 100%);
+    background: linear-gradient(180deg, rgba(16, 19, 24, 0.35) 0%, rgba(16, 19, 24, 0.82) 45%, rgba(16, 19, 24, 0.94) 100%);
   }
 
   .svc--photo:hover::before {
-    opacity: 0.6;
+    opacity: 1;
     transform: scale(1.03);
   }
 
