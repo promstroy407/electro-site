@@ -15,6 +15,8 @@ it('показывает ролик «Кто мы» на главной с по�
         ->assertOk()
         ->assertSee($video->path, false)
         ->assertSee('Видео создано с помощью ИИ')
+        ->assertSee('autoplay muted loop playsinline', false)
+        ->assertSee('Включить звук')
         ->assertDontSee('img/about.jpg', false);
 });
 

@@ -828,6 +828,38 @@
     background: #101318;
   }
 
+  .about__frame {
+    position: relative;
+  }
+
+  .about__sound {
+    position: absolute;
+    right: 12px;
+    bottom: 12px;
+    padding: 8px 14px;
+    border: 0;
+    border-radius: 999px;
+    background: rgba(16, 19, 24, 0.78);
+    color: #fff;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .about__sound::before {
+    content: '🔇 ';
+  }
+
+  .about__sound[aria-pressed='true']::before {
+    content: '🔊 ';
+  }
+
+  .about__sound:hover,
+  .about__sound:focus-visible {
+    background: var(--accent);
+  }
+
   .about__video figcaption {
     margin-top: 10px;
     font-size: 14px;

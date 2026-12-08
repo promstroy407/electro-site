@@ -1,4 +1,4 @@
-// Меню на телефоне, фильтр и просмотр фото в галерее. Без библиотек.
+// Меню на телефоне, фильтр и просмотр фото в галерее, ролик «Кто мы». Без библиотек.
 
 const header = document.querySelector('.header');
 const burger = document.querySelector('[data-burger]');
@@ -136,4 +136,31 @@ if (calculator) {
     area.addEventListener('input', update);
     rates.forEach((rate) => rate.addEventListener('change', update));
     update();
+}
+
+// Ролик «Кто мы» на главной: крутится без звука, звук — кнопкой. Кто просит
+// в системе меньше движения — ролик стоит, кнопка его запускает со звуком.
+const about = document.querySelector('[data-about-video]');
+
+if (about) {
+    const video = about.querySelector('video');
+    const sound = about.querySelector('[data-sound]');
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (still) {
+        video.pause();
+        video.removeAttribute('autoplay');
+    }
+
+    sound.addEventListener('click', () => {
+        const on = video.muted;
+        video.muted = !on;
+        if (on) {
+            // Звук включили — с начала, чтобы услышать ролик целиком.
+            video.currentTime = 0;
+            video.play();
+        }
+        sound.setAttribute('aria-pressed', String(on));
+        sound.textContent = on ? 'Выключить звук' : 'Включить звук';
+    });
 }
