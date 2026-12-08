@@ -45,6 +45,21 @@ Ubuntu 24.04, Docker. Сайт: https://es12.ru.
    этот) — решает владелец; правка Caddyfile и перезапуск — только после
    его «да».
 
+## Другие сайты на этом сервере
+
+- **uvlazhnim.ru** (закрытый репозиторий `promstroy407/uvlazhnenie-site`) —
+  `/opt/uvlazhnim`, свои контейнеры (проект compose `uvlazhnim`), база,
+  таймеры `uvlazhnim-update` / `uvlazhnim-backup`; код забирает по ключу
+  `/root/.ssh/uvlazhnim_deploy` (Deploy key, только чтение).
+- Порты 80/443 у нашего Caddy. Он получает сертификаты и других сайтов и
+  передаёт их запросы по общей сети Docker `es12-edge`: какие сайты —
+  `CADDY_SITES` в `.env` (файлы `deploy/caddy-sites/<имя>.caddy`).
+- Разовые задачи сервера — `deploy/tasks/NNNN-имя.sh`: `update.sh`
+  выполняет невыполненные раз в 5 минут, отметки и журналы —
+  `/var/lib/es12/tasks`. Ход задачи без консоли —
+  `https://es12.ru/storage/server/<задача>.txt` (только короткие строки,
+  без секретов). Так 08.12.2026 поставлен uvlazhnim.ru (`0001-uvlazhnim.sh`).
+
 ## Копии
 
 | Что | Куда | Когда |

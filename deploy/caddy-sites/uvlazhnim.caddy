@@ -1,0 +1,11 @@
+# Сайт uvlazhnim.ru (promstroy407/uvlazhnenie-site) живёт на этом же
+# сервере в /opt/uvlazhnim со своими контейнерами и базой. Сертификаты
+# получает наш Caddy, запросы передаёт его Caddy (http) по сети es12-edge.
+# Если тот сайт лежит — 502 только на uvlazhnim.ru, es12.ru не задет.
+www.uvlazhnim.ru {
+	redir https://uvlazhnim.ru{uri} permanent
+}
+
+uvlazhnim.ru {
+	reverse_proxy uvlazhnim-web:80
+}

@@ -22,6 +22,10 @@ main() {
         if [ "${1:-}" != "--force" ] \
             && [ "$(git rev-parse HEAD)" = "$(git rev-parse origin/main)" ] \
             && [ "$(cat .deployed-sha 2>/dev/null)" = "$(git rev-parse HEAD)" ]; then
+            # Нового кода нет — доделать разовые задачи сервера, если есть.
+            # shellcheck source=deploy/tasks.sh
+            source deploy/tasks.sh
+            run_tasks
             exit 0
         fi
 
@@ -66,6 +70,9 @@ main() {
             # Сбой отправки не ломает обновление: адреса уйдут в следующий раз.
             "${compose[@]}" exec -T app php artisan seo:indexnow \
                 || echo "[внимание] IndexNow: Яндекс не получил новые страницы, повторим при следующем обновлении" >&2
+            # shellcheck source=deploy/tasks.sh
+            source deploy/tasks.sh
+            run_tasks
             exit 0
         fi
         sleep 2
