@@ -11,7 +11,9 @@
         </nav>
 
         <h1 class="mt-4 text-3xl font-extrabold sm:text-4xl">{{ $project->title }}</h1>
-        <p class="mt-2 text-muted">{{ $project->city }}, {{ $project->year }}</p>
+        @if ($project->placeAndYear() !== '')
+            <p class="mt-2 text-muted">{{ $project->placeAndYear() }}</p>
+        @endif
 
         @if ($project->services->isNotEmpty())
             <ul class="mt-4 flex flex-wrap gap-2 text-sm" aria-label="Выполненные работы">
