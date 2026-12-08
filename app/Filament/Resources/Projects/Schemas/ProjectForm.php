@@ -57,14 +57,13 @@ final class ProjectForm
 
                     TextInput::make('city')
                         ->label('Город')
-                        ->required()
+                        ->helperText('Можно не указывать.')
                         ->maxLength(100),
 
                     TextInput::make('year')
                         ->label('Год')
+                        ->helperText('Можно не указывать.')
                         ->integer()
-                        ->required()
-                        ->default(fn (): int => (int) now()->format('Y'))
                         ->minValue(2000)
                         ->maxValue(fn (): int => (int) now()->format('Y') + 1),
 

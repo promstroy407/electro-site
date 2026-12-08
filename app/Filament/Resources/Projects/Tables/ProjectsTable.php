@@ -32,7 +32,7 @@ final class ProjectsTable
                     ->square(),
                 TextColumn::make('title')
                     ->label('Объект')
-                    ->description(fn (Project $record): string => $record->city.', '.$record->year)
+                    ->description(fn (Project $record): string => $record->placeAndYear())
                     ->searchable()
                     ->wrap(),
                 TextColumn::make('services.title')

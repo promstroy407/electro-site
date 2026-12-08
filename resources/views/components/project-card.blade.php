@@ -10,7 +10,9 @@
         @endif
     </a>
     <div class="flex flex-1 flex-col p-5">
-        <p class="text-sm text-muted">{{ $project->city }}, {{ $project->year }}</p>
+        @if ($project->placeAndYear() !== '')
+            <p class="text-sm text-muted">{{ $project->placeAndYear() }}</p>
+        @endif
         <h3 class="mt-1 text-lg font-bold">
             <a href="{{ route('projects.show', $project->slug) }}" class="hover:text-accent">{{ $project->title }}</a>
         </h3>

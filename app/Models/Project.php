@@ -19,8 +19,8 @@ use Illuminate\Database\Eloquent\Relations\BelongsToMany;
  * @property int $id
  * @property string $title
  * @property string $slug
- * @property string $city
- * @property int $year
+ * @property string|null $city
+ * @property int|null $year
  * @property string|null $summary
  * @property string|null $body
  * @property list<string> $photos
@@ -89,6 +89,17 @@ class Project extends Model
     public function scopePublished(Builder $query): void
     {
         $query->where('is_published', true);
+    }
+
+    /**
+     * «Город, год» для подписи — без пустых частей; пусто, если нет ни того, ни другого.
+     */
+    public function placeAndYear(): string
+    {
+        return implode(', ', array_filter(
+            [$this->city, $this->year === null ? null : (string) $this->year],
+            static fn (?string $part): bool => $part !== null && $part !== '',
+        ));
     }
 
     /**

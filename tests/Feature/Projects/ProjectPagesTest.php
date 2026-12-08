@@ -99,3 +99,17 @@ it('не показывает блок объектов, когда их нет'
     $this->get('/uslugi/'.$service->slug)->assertOk()->assertDontSee('Объекты с этой работой');
     $this->get('/obekty')->assertOk()->assertSee('Объекты скоро появятся');
 });
+
+it('показывает объект без города и года без пустой подписи', function (): void {
+    $project = Project::factory()->create(['title' => 'Квартира в новостройке', 'city' => null, 'year' => null]);
+
+    $this->get('/obekty')->assertOk()->assertSee('Квартира в новостройке')->assertDontSee(', </p>', escape: false);
+    $this->get('/obekty/'.$project->slug)->assertOk()->assertSee('Квартира в новостройке');
+    expect($project->placeAndYear())->toBe('');
+});
+
+it('подписывает объект только тем, что известно', function (): void {
+    expect(Project::factory()->make(['city' => 'Медведево', 'year' => null])->placeAndYear())->toBe('Медведево')
+        ->and(Project::factory()->make(['city' => null, 'year' => 2025])->placeAndYear())->toBe('2025')
+        ->and(Project::factory()->make(['city' => 'Медведево', 'year' => 2024])->placeAndYear())->toBe('Медведево, 2024');
+});

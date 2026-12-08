@@ -63,6 +63,18 @@ it('создаёт объект с фото и метками услуг', funct
     Storage::disk('public')->assertExists($project->photos[0]);
 });
 
+it('сохраняет объект без города и года', function (): void {
+    $this->actingAs(User::factory()->editor()->create());
+
+    Livewire::test(CreateProject::class)
+        ->fillForm(projectData(['city' => '', 'year' => null]))
+        ->call('create')
+        ->assertHasNoFormErrors();
+
+    $project = Project::query()->latest('id')->firstOrFail();
+    expect($project->city)->toBeNull()->and($project->year)->toBeNull();
+});
+
 it('валидирует каждое поле объекта', function (array $overrides, string $field): void {
     $this->actingAs(User::factory()->editor()->create());
     Project::factory()->create(['slug' => 'zanyat']);
@@ -76,7 +88,6 @@ it('валидирует каждое поле объекта', function (array 
     'название длиннее колонки' => [['title' => str_repeat('я', 151)], 'title'],
     'кириллица в адресе' => [['slug' => 'склад'], 'slug'],
     'занятый адрес' => [['slug' => 'zanyat'], 'slug'],
-    'без города' => [['city' => ''], 'city'],
     'город длиннее колонки' => [['city' => str_repeat('я', 101)], 'city'],
     'год раньше 2000' => [['year' => 1999], 'year'],
     'год из будущего' => [['year' => 2100], 'year'],
