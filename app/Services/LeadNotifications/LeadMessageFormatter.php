@@ -23,7 +23,7 @@ final readonly class LeadMessageFormatter
         $lead->loadMissing('service');
 
         $lines = [
-            'Новая заявка №'.$lead->id,
+            'Новая заявка №'.$lead->id.' с сайта '.$this->siteHost(),
             '',
             'Имя: '.$lead->name,
             'Телефон: '.$lead->phone,
@@ -67,7 +67,7 @@ final readonly class LeadMessageFormatter
         $lines[] = 'Открыть в админке: '.$this->urls->to('/admin/leads/'.$lead->id);
 
         return new LeadMessage(
-            subject: 'Новая заявка: '.$lead->name.', '.$lead->phone,
+            subject: 'Новая заявка с '.$this->siteHost().': '.$lead->name.', '.$lead->phone,
             body: implode("\n", $lines),
         );
     }
@@ -75,8 +75,19 @@ final readonly class LeadMessageFormatter
     public function test(): LeadMessage
     {
         return new LeadMessage(
-            subject: 'Проверка уведомлений — '.$this->site->companyName,
-            body: "Это тестовое сообщение с сайта.\nЕсли вы его читаете, уведомления о заявках будут приходить сюда.",
+            subject: 'Проверка уведомлений — '.$this->siteHost(),
+            body: 'Это тестовое сообщение с сайта '.$this->siteHost().".\nЕсли вы его читаете, уведомления о заявках с этого сайта будут приходить сюда.",
         );
+    }
+
+    /**
+     * Адрес сайта без схемы, например uvlazhnim.ru: один бот и одна почта
+     * принимают заявки с нескольких сайтов владельца — по нему их различают.
+     */
+    private function siteHost(): string
+    {
+        $host = parse_url($this->urls->to('/'), PHP_URL_HOST);
+
+        return is_string($host) && $host !== '' ? preg_replace('/^www\./', '', $host) ?? $host : $this->site->companyName;
     }
 }
