@@ -8,7 +8,9 @@ use App\Enums\Audience;
 use App\Enums\ServiceIcon;
 use App\Models\Service;
 use App\Rules\TwoLevelParent;
+use App\Services\ServiceCovers;
 use App\Services\ServiceTree;
+use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\MarkdownEditor;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Textarea;
@@ -26,6 +28,8 @@ use Illuminate\Validation\Rules\Enum;
 final class ServiceForm
 {
     public const SLUG_PATTERN = '/^[a-z0-9]+(-[a-z0-9]+)*$/';
+
+    public const MAX_COVER_KB = 10240;
 
     public static function configure(Schema $schema): Schema
     {
@@ -74,12 +78,22 @@ final class ServiceForm
                         ->native(false),
 
                     Select::make('icon')
-                        ->label('Картинка на сайте')
+                        ->label('Иконка')
                         ->helperText('Иконка на карточке направления. Пусто — общая.')
                         ->options(ServiceIcon::options())
                         ->placeholder('— общая —')
                         ->rule(new Enum(ServiceIcon::class))
                         ->native(false),
+
+                    FileUpload::make('cover_path')
+                        ->label('Фото на фоне карточки')
+                        ->helperText('Для направления: фото лежит фоном под текстом карточки на главной и в «Услугах». Лучше горизонтальное. Пусто — без фото.')
+                        ->image()
+                        ->acceptedFileTypes(['image/jpeg', 'image/png', 'image/webp'])
+                        ->maxSize(self::MAX_COVER_KB)
+                        ->disk(ServiceCovers::DISK)
+                        ->directory(ServiceCovers::DIRECTORY)
+                        ->visibility('public'),
 
                     TextInput::make('sort_order')
                         ->label('Порядок')

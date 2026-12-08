@@ -9,7 +9,12 @@
 @endphp
 @inject('rubles', \App\Services\RubleFormatter::class)
 @inject('plural', \App\Services\RussianPlural::class)
-<article class="svc">
+@inject('covers', \App\Services\ServiceCovers::class)
+@if ($direction->cover_path)
+    <article class="svc svc--photo" style="--svc-photo: url('{{ $covers->url($direction->cover_path) }}')">
+@else
+    <article class="svc">
+@endif
     <div class="svc__icon"><x-line-icon :name="$direction->iconOrDefault()->value" :size="26" /></div>
     <h3><a href="{{ route('services.show', $direction->slug) }}">{{ $direction->title }}</a></h3>
     @if ($direction->summary)
