@@ -17,6 +17,11 @@
 		Strict-Transport-Security "max-age=31536000"
 	}
 
+	# Фото с объектов и другие загрузки — открытые картинки сайта. Разрешаем
+	# брать их скриптом с других сайтов (например, фоном ролика в HeyGen).
+	@uploads path /storage/*
+	header @uploads Access-Control-Allow-Origin "*"
+
 	# Файлы сборки с хешем в имени — кешировать надолго.
 	@hashed path /build/assets/*
 	header @hashed Cache-Control "public, max-age=31536000, immutable"
