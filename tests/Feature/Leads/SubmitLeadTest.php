@@ -4,9 +4,11 @@ declare(strict_types=1);
 
 use App\Enums\LeadOrigin;
 use App\Enums\LeadStatus;
+use App\Jobs\ExportLeadToTenderRadar;
 use App\Jobs\SendLeadNotifications;
 use App\Models\Lead;
 use App\Models\Service;
+use App\Services\SpamDetector;
 use Illuminate\Support\Facades\Bus;
 
 beforeEach(function (): void {
@@ -94,6 +96,54 @@ it('валидирует каждое поле формы', function (array $ove
     'без согласия' => [['consent' => null], 'consent'],
     'бот заполнил ловушку' => [['company_website' => 'http://spam.example'], 'company_website'],
 ]);
+
+it('отклоняет форму, отправленную быстрее, чем успевает человек', function (): void {
+    $this->from('/')
+        ->post('/zayavka', leadPayload(['form_started' => formStartedSecondsAgo(1)]))
+        ->assertSessionHasErrors('form_started');
+
+    expect(Lead::query()->count())->toBe(0);
+    Bus::assertNothingDispatched();
+});
+
+it('отклоняет заявку без отметки времени или с поддельной', function (?string $token): void {
+    $this->from('/')
+        ->post('/zayavka', leadPayload(['form_started' => $token]))
+        ->assertSessionHasErrors('form_started');
+
+    expect(Lead::query()->count())->toBe(0);
+})->with([
+    'без отметки' => [null],
+    'подделка' => ['1700000000'],
+]);
+
+it('кладёт в форму зашифрованную отметку времени', function (): void {
+    $this->get('/')->assertOk()->assertSee('name="form_started" value="', escape: false);
+});
+
+it('рекламу со ссылкой без русских букв сохраняет закрытой и без уведомлений', function (): void {
+    $this->post('/zayavka', leadPayload([
+        'name' => 'RobertToito',
+        'organization' => 'RobertToito',
+        'message' => 'New to MMO and not sure where to start? Check out the store: https://spam.example',
+    ]))->assertRedirect()->assertSessionHas('lead_sent', true);
+
+    $lead = Lead::query()->sole();
+    expect($lead->status)->toBe(LeadStatus::Closed)
+        ->and($lead->manager_note)->toBe(SpamDetector::NOTE);
+
+    Bus::assertNotDispatched(SendLeadNotifications::class);
+    Bus::assertNotDispatched(ExportLeadToTenderRadar::class);
+});
+
+it('заявку по-русски со ссылкой принимает как обычную', function (): void {
+    $this->post('/zayavka', leadPayload([
+        'message' => 'Проект тут: https://disk.yandex.ru/d/abc',
+    ]))->assertRedirect();
+
+    expect(Lead::query()->sole()->status)->toBe(LeadStatus::New);
+    Bus::assertDispatched(SendLeadNotifications::class);
+});
 
 it('ограничивает число заявок с одного адреса', function (): void {
     foreach (range(1, 3) as $i) {

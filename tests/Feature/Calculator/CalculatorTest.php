@@ -27,6 +27,7 @@ function estimatePayload(array $rateIds, array $overrides = []): array
         'phone' => '8 (917) 000-11-22',
         'consent' => '1',
         'company_website' => '',
+        'form_started' => formStartedSecondsAgo(60),
     ], $overrides);
 }
 
@@ -120,6 +121,7 @@ it('пишет расчёт в уведомление о заявке', function
 it('обычная заявка без калькулятора остаётся без расчёта', function (): void {
     $this->post('/zayavka', [
         'name' => 'Иван', 'phone' => '89170001122', 'consent' => '1', 'company_website' => '',
+        'form_started' => formStartedSecondsAgo(60),
     ])->assertSessionHas('lead_form', 'contact');
 
     $lead = Lead::query()->sole();
