@@ -73,6 +73,7 @@
             <div class="hidden" aria-hidden="true">
                 <label>Сайт компании <input type="text" name="{{ $form::HONEYPOT }}" value="" tabindex="-1" autocomplete="off"></label>
             </div>
+            <input type="hidden" name="{{ $form::STARTED }}" value="{{ app(\App\Services\FormTimer::class)->issue() }}">
 
             <label class="mt-4 flex items-start gap-3 text-sm">
                 <input type="checkbox" name="consent" value="1" required @checked($fromCalc && old('consent'))
@@ -83,6 +84,7 @@
                 </span>
             </label>
             @if ($calcErrors->has('consent')) <span class="mt-1 block text-sm text-red-400">{{ $calcErrors->first('consent') }}</span> @endif
+            @if ($calcErrors->has($form::STARTED)) <span class="mt-1 block text-sm text-red-400">{{ $calcErrors->first($form::STARTED) }}</span> @endif
 
             <button type="submit" class="btn-accent mt-5 w-full sm:w-auto">Отправить расчёт</button>
         </div>

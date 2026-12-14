@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Http\Requests;
 
 use App\Enums\LeadOrigin;
+use App\Services\FormTimer;
 use App\Services\LeadSubmission;
 use App\Services\PhoneNormalizer;
 use App\Support\Estimate;
@@ -19,6 +20,9 @@ final class StoreLeadRequest extends FormRequest
 {
     /** Скрытое поле-ловушка: человек его не видит, бот заполняет. */
     public const HONEYPOT = 'company_website';
+
+    /** Зашифрованное время показа формы: слишком быструю отправку делает робот. */
+    public const STARTED = 'form_started';
 
     /** Форма калькулятора отличается от обычной заявки полем площади. */
     public const ESTIMATE_AREA = 'estimate_area';
@@ -39,7 +43,7 @@ final class StoreLeadRequest extends FormRequest
      *
      * @return array<string, mixed>
      */
-    public function rules(PhoneNormalizer $phones): array
+    public function rules(PhoneNormalizer $phones, FormTimer $timer): array
     {
         return [
             'name' => ['required', 'string', 'max:100'],
@@ -66,6 +70,20 @@ final class StoreLeadRequest extends FormRequest
             'origin' => ['nullable', 'string', Rule::enum(LeadOrigin::class)],
             'consent' => ['accepted'],
             self::HONEYPOT => ['prohibited'],
+            self::STARTED => [
+                'required',
+                'string',
+                'max:1000',
+                function (string $attribute, mixed $value, Closure $fail) use ($timer): void {
+                    $seconds = is_string($value) ? $timer->secondsSince($value) : null;
+
+                    if ($seconds === null) {
+                        $fail('Обновите страницу и отправьте заявку ещё раз.');
+                    } elseif ($timer->isTooFast($seconds)) {
+                        $fail('Форма отправлена слишком быстро. Подождите пару секунд и отправьте ещё раз.');
+                    }
+                },
+            ],
             self::ESTIMATE_AREA => [
                 'nullable',
                 'required_with:'.self::ESTIMATE_RATES,
@@ -111,6 +129,7 @@ final class StoreLeadRequest extends FormRequest
         return [
             'phone.regex' => 'В телефоне допустимы только цифры, пробелы, скобки, дефис и плюс.',
             'consent.accepted' => 'Без согласия на обработку персональных данных мы не можем принять заявку.',
+            self::STARTED.'.required' => 'Обновите страницу и отправьте заявку ещё раз.',
             self::ESTIMATE_RATES.'.required_with' => 'Отметьте хотя бы одну работу.',
             self::ESTIMATE_AREA.'.required_with' => 'Укажите площадь объекта.',
         ];

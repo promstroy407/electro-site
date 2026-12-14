@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Services\FormTimer;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -27,5 +28,12 @@ function leadPayload(array $overrides = []): array
         'origin' => '',
         'consent' => '1',
         'company_website' => '',
+        'form_started' => formStartedSecondsAgo(60),
     ], $overrides);
+}
+
+/** Отметка времени показа формы, как её выдаёт сайт, — столько-то секунд назад. */
+function formStartedSecondsAgo(int $seconds): string
+{
+    return app(FormTimer::class)->issueAt(now()->getTimestamp() - $seconds);
 }

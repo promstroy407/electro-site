@@ -96,6 +96,7 @@
         <div class="hidden" aria-hidden="true">
             <label>Сайт компании <input type="text" name="{{ \App\Http\Requests\StoreLeadRequest::HONEYPOT }}" value="" tabindex="-1" autocomplete="off"></label>
         </div>
+        <input type="hidden" name="{{ \App\Http\Requests\StoreLeadRequest::STARTED }}" value="{{ app(\App\Services\FormTimer::class)->issue() }}">
 
         <div class="sm:col-span-2">
             <label class="flex items-start gap-3 text-sm">
@@ -107,6 +108,7 @@
                 </span>
             </label>
             @error('consent') <span class="mt-1 block text-sm text-red-400">{{ $message }}</span> @enderror
+            @error(\App\Http\Requests\StoreLeadRequest::STARTED) <span class="mt-1 block text-sm text-red-400">{{ $message }}</span> @enderror
         </div>
 
         <div class="sm:col-span-2">

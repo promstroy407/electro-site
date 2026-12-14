@@ -15,7 +15,8 @@ use Illuminate\Contracts\Bus\Dispatcher;
  * Приём заявки: сохранить и поставить в очередь уведомления и передачу
  * в воронку «Тендер-Радара».
  * Посетитель не ждёт отправки писем и сообщений, а сбой мессенджера
- * не теряет заявку — она уже в базе.
+ * не теряет заявку — она уже в базе. Спам сохраняется закрытым и без
+ * уведомлений.
  */
 final readonly class LeadIntake
 {
@@ -24,6 +25,7 @@ final readonly class LeadIntake
         private Dispatcher $bus,
         private Calculator $calculator,
         private TenderRadarExporter $tenderRadar,
+        private SpamDetector $spam,
     ) {}
 
     public function accept(LeadSubmission $submission): Lead
@@ -32,6 +34,7 @@ final readonly class LeadIntake
         $estimate = $submission->estimateAreaM2 !== null
             ? $this->calculator->estimate($submission->estimateAreaM2, $submission->estimateRateIds)
             : null;
+        $isSpam = $this->spam->isSpam($submission);
 
         $lead = Lead::query()->create([
             'service_id' => $submission->serviceId,
@@ -41,13 +44,19 @@ final readonly class LeadIntake
             'organization' => $submission->organization,
             'facility' => $submission->facility,
             'message' => $submission->message,
-            'status' => LeadStatus::New,
+            'status' => $isSpam ? LeadStatus::Closed : LeadStatus::New,
+            'manager_note' => $isSpam ? SpamDetector::NOTE : null,
             'source_url' => $submission->sourceUrl,
             'origin' => $submission->origin,
             'estimate_area_m2' => $estimate?->areaM2,
             'estimate_items' => $estimate?->itemsForStorage(),
             'consent_at' => now(),
         ]);
+
+        // Спам не тревожит владельца и не попадает в воронку.
+        if ($isSpam) {
+            return $lead;
+        }
 
         $this->bus->dispatch(new SendLeadNotifications($lead->id));
 
