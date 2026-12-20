@@ -7,6 +7,7 @@ namespace App\Http\Controllers;
 use App\Enums\Audience;
 use App\Services\ArticleCatalog;
 use App\Services\GalleryCatalog;
+use App\Services\ProjectCatalog;
 use App\Services\ServiceCatalog;
 use Illuminate\Contracts\View\View;
 
@@ -19,15 +20,24 @@ final readonly class ForHomeController
 {
     private const PHOTOS = 9;
 
+    private const PROJECTS = 3;
+
+    /** Объекты раздела — те, где была услуга «Электромонтаж в квартире и доме». */
+    private const HOME_SERVICE = 'elektromontazh-v-kvartire-i-dome';
+
     public function __construct(
         private ServiceCatalog $catalog,
         private ArticleCatalog $articles,
         private GalleryCatalog $gallery,
+        private ProjectCatalog $projects,
     ) {}
 
     public function __invoke(): View
     {
+        $homeService = $this->catalog->findPublished(self::HOME_SERVICE);
+
         return view('for-home', [
+            'projects' => $homeService === null ? collect() : $this->projects->list($homeService, self::PROJECTS),
             'directions' => $this->catalog->directions(Audience::Home),
             'articles' => $this->articles->forHome(limit: 3),
             // Примеры работ — фото квартир и домов (в админке «Для кого: для дома»).

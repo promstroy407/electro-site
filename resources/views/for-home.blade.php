@@ -2,6 +2,7 @@
     /** @var \Illuminate\Support\Collection<int, \App\Models\Service> $directions */
     /** @var list<\App\Support\Article> $articles */
     /** @var \Illuminate\Support\Collection<int, \App\Models\GalleryPhoto> $photos */
+    /** @var \Illuminate\Support\Collection<int, \App\Models\Project> $projects */
     /** @var \App\Support\SiteInfo $site */
     // Ответы на боли частников (документ «Боли частников…», 18.11).
     // Факты о чистоте, оплате, гарантии и допусках подтвердил владелец 18.11.
@@ -22,6 +23,16 @@
         ['Тёплый пол и техника', 'Отдельные линии под плиту, духовку, бойлер, кондиционер и тёплый пол.'],
         ['Видеонаблюдение и сигнализация', 'Камеры и охранная сигнализация для дома — вместе с электрикой.'],
     ];
+    // 20.12.2026: мелкие работы — под запросы «электрик на дом», «вызов электрика»,
+    // «установка розетки» (Вордстат, Йошкар-Ола).
+    $small = [
+        'замена и перенос розеток и выключателей',
+        'установка люстр, светильников и подсветки',
+        'замена автомата, установка УЗО и реле напряжения',
+        'поиск неисправности: не работает розетка, выбивает автомат, мигает свет',
+        'подключение плиты, духовки, варочной панели и бойлера',
+        'розетки с заземлением на кухне и в ванной',
+    ];
     $steps = [
         ['Осмотр', 'Приезжаем, смотрим квартиру или дом, обсуждаем, где нужны розетки и свет.'],
         ['Смета', 'Считаем работы и материал. Стоимость и порядок оплаты согласуем до начала.'],
@@ -34,6 +45,8 @@
         ['Будет ли грязь?', 'Без пыли штробить не получится, но мы режем стены с пылесосом и убираем по ходу работы, а не в последний день.'],
         ['Материал покупать самим?', 'Как удобнее: работаем с вашим материалом или закупаем сами — по согласованию и с чеками.'],
         ['Наличные или перевод?', 'Как вам удобнее: наличными или безналичным расчётом.'],
+        ['Беретесь за небольшие работы?', 'Да: заменить розетку, повесить люстру, поменять автомат, найти, почему выбивает свет. Позвоните или оставьте заявку — договоримся о времени.'],
+        ['Где работаете?', 'В '.$site->cityIn.' и по Марий Эл. Выезд в район обсуждаем при заявке.'],
     ];
 @endphp
 @inject('structured', \App\Services\StructuredData::class)
@@ -51,7 +64,7 @@
             <div class="section-head">
                 <span class="eyebrow">Для квартир и частных домов</span>
                 <h1 class="h2">Электрик для квартиры и частного дома</h1>
-                <p class="lead">Меняем старую проводку, собираем щиты, делаем электрику под ключ — в квартирах и частных домах. Ниже честно о том, как это проходит и сколько стоит.</p>
+                <p class="lead">Меняем старую проводку, собираем щиты, делаем электрику под ключ и берёмся за мелкие работы — в квартирах и частных домах в {{ $site->cityIn }} и по Марий Эл. Ниже честно о том, как это проходит и сколько стоит.</p>
             </div>
             <div class="hero__actions">
                 <a class="btn btn--accent" href="{{ route('calculator') }}">Рассчитать стоимость</a>
@@ -107,6 +120,24 @@
         </div>
     </section>
 
+    <section class="band band--paper" id="melkie">
+        <div class="wrap">
+            <div class="section-head section-head--row">
+                <div>
+                    <span class="eyebrow">Вызов электрика</span>
+                    <h2 class="h2">Мелкие работы по электрике</h2>
+                    <p class="lead">Не только ремонт целиком. Приедем и на одну задачу:</p>
+                </div>
+                <a class="btn btn--line" href="#zayavka">Вызвать электрика</a>
+            </div>
+            <ul class="ticks">
+                @foreach ($small as $smallWork)
+                    <li>{{ $smallWork }}</li>
+                @endforeach
+            </ul>
+        </div>
+    </section>
+
     <section class="band band--dark" id="etapy">
         <div class="wrap">
             <div class="section-head">
@@ -116,6 +147,25 @@
             <x-steps :steps="$steps" />
         </div>
     </section>
+
+    @if ($projects->isNotEmpty())
+        <section class="band band--white" id="obekty">
+            <div class="wrap">
+                <div class="section-head section-head--row">
+                    <div>
+                        <span class="eyebrow">Объекты</span>
+                        <h2 class="h2">Квартиры и дома: что сделали</h2>
+                    </div>
+                    <a class="btn btn--line" href="{{ route('projects.index') }}">Все объекты</a>
+                </div>
+                <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                    @foreach ($projects as $project)
+                        <x-project-card :project="$project" />
+                    @endforeach
+                </div>
+            </div>
+        </section>
+    @endif
 
     @if ($articles !== [])
         <section class="band band--paper" id="stati">

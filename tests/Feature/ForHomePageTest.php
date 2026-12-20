@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use App\Enums\Audience;
 use App\Models\GalleryPhoto;
+use App\Models\Project;
 use App\Models\Service;
 use App\Services\ArticleCatalog;
 use App\Support\SiteInfo;
@@ -75,4 +76,32 @@ it('не показывает блок примеров, пока нет фот�
     GalleryPhoto::factory()->forAudience(Audience::Business)->create();
 
     $this->get('/dlya-doma')->assertOk()->assertDontSee('id="primery"', escape: false);
+});
+
+it('зовёт и на мелкие работы и отвечает, где работаем', function (): void {
+    $page = (string) $this->get('/dlya-doma')->assertOk()->getContent();
+
+    $small = str($page)->between('id="melkie"', 'id="etapy"')->toString();
+    expect($small)->toContain('Мелкие работы по электрике')
+        ->and($small)->toContain('замена и перенос розеток и выключателей')
+        ->and($small)->toContain('href="#zayavka"');
+    expect($page)->toContain('Беретесь за небольшие работы?')
+        ->and($page)->toContain('и по Марий Эл');
+});
+
+it('показывает объекты квартир и домов, но не объекты компаний', function (): void {
+    $home = Service::factory()->forAudience(Audience::Home)->create(['slug' => 'elektromontazh-v-kvartire-i-dome']);
+    $plant = Service::factory()->forAudience(Audience::Business)->create();
+    Project::factory()->create(['title' => 'Дом в Медведево'])->services()->attach($home);
+    Project::factory()->create(['title' => 'Цех завода'])->services()->attach($plant);
+
+    $page = (string) $this->get('/dlya-doma')->assertOk()->getContent();
+
+    $projects = str($page)->between('id="obekty"', 'id="voprosy"')->toString();
+    expect($projects)->toContain('Дом в Медведево')
+        ->and($projects)->not->toContain('Цех завода');
+});
+
+it('не показывает блок объектов, пока их нет', function (): void {
+    $this->get('/dlya-doma')->assertOk()->assertDontSee('id="obekty"', escape: false);
 });
