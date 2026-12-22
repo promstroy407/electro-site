@@ -115,6 +115,9 @@
                         @if ($site->telegram !== '')
                             <li><a href="{{ $site->telegram }}" target="_blank" rel="noopener">Telegram</a></li>
                         @endif
+                        @if ($site->maxChat !== '')
+                            <li><a href="{{ $site->maxChat }}" target="_blank" rel="noopener">Написать в MAX</a></li>
+                        @endif
                         @foreach ($site->socialLinks() as $link)
                             <li><a href="{{ $link['url'] }}" target="_blank" rel="noopener">{{ $link['label'] }}</a></li>
                         @endforeach

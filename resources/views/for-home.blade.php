@@ -206,6 +206,9 @@
                     @if ($site->telegram !== '')
                         <div class="contact__item"><small>Telegram</small><a href="{{ $site->telegram }}" target="_blank" rel="noopener">Написать</a></div>
                     @endif
+                    @if ($site->maxChat !== '')
+                        <div class="contact__item"><small>MAX</small><a href="{{ $site->maxChat }}" target="_blank" rel="noopener">Написать</a></div>
+                    @endif
                 </div>
             </div>
             <x-lead-form :directions="$directions" title="Заявка на электрику" />
