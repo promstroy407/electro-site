@@ -275,11 +275,6 @@
                     <div class="contact__item"><small>Где мы</small><b>{{ $site->city }}, {{ $site->region }}</b></div>
                 </div>
                 <x-messengers />
-                        @foreach ($site->socialLinks() as $link)
-                            <a class="btn btn--ghost" href="{{ $link['url'] }}" target="_blank" rel="noopener">{{ $link['label'] }}</a>
-                        @endforeach
-                    </div>
-                @endif
             </div>
             <x-lead-form :directions="$directions" title="Оставить заявку" />
         </div>
