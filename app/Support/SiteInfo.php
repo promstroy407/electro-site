@@ -21,6 +21,7 @@ final readonly class SiteInfo
         public string $workHours,
         public string $telegram = '',
         public string $maxChannel = '',
+        public string $maxChat = '',
         public string $vk = '',
         public string $metrikaId = '',
         public string $legalName = '',
@@ -44,6 +45,7 @@ final readonly class SiteInfo
             workHours: self::string($config, 'work_hours'),
             telegram: self::urlStartingWith(self::string($config, 'telegram'), 'https://t.me/'),
             maxChannel: self::urlStartingWith(self::string($config, 'max_channel'), 'https://max.ru/'),
+            maxChat: self::urlStartingWith(self::string($config, 'max_chat'), 'https://max.ru/'),
             vk: self::urlStartingWith(self::string($config, 'vk'), 'https://vk.ru/', 'https://vk.com/'),
             metrikaId: self::digits(self::string($config, 'metrika_id')),
             legalName: self::string($config, 'legal_name'),
@@ -63,6 +65,22 @@ final readonly class SiteInfo
         $links = [
             ['label' => 'Канал в MAX', 'url' => $this->maxChannel],
             ['label' => 'Группа ВКонтакте', 'url' => $this->vk],
+        ];
+
+        return array_values(array_filter($links, fn (array $link): bool => $link['url'] !== ''));
+    }
+
+    /**
+     * Кнопки «Написать в …» в блоке контактов: Telegram и бот компании в MAX
+     * (сообщения бота приходят в Тендер-Радар). Пустые ссылки не попадают.
+     *
+     * @return list<array{label: string, url: string}>
+     */
+    public function chatLinks(): array
+    {
+        $links = [
+            ['label' => 'Написать в Telegram', 'url' => $this->telegram],
+            ['label' => 'Написать в MAX', 'url' => $this->maxChat],
         ];
 
         return array_values(array_filter($links, fn (array $link): bool => $link['url'] !== ''));

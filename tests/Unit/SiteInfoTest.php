@@ -97,3 +97,16 @@ it('пропускает ИНН и ОГРНИП только нужной дли
     'не та длина' => ['123', '3123', 'ИП Тест'],
     'пробелы по краям' => [' 123456789012 ', '312345678901234', 'ИП Тест, ИНН 123456789012, ОГРНИП 312345678901234'],
 ]);
+
+it('собирает кнопки «Написать в …» только из адресов мессенджеров', function (): void {
+    $site = SiteInfo::fromConfig([
+        'telegram' => 'https://t.me/example',
+        'max_chat' => 'https://max.ru/id121511295425_bot',
+    ]);
+
+    expect($site->chatLinks())->toBe([
+        ['label' => 'Написать в Telegram', 'url' => 'https://t.me/example'],
+        ['label' => 'Написать в MAX', 'url' => 'https://max.ru/id121511295425_bot'],
+    ])
+        ->and(SiteInfo::fromConfig(['max_chat' => 'https://evil.example.com/max.ru/'])->chatLinks())->toBe([]);
+});

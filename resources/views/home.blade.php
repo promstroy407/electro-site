@@ -274,16 +274,7 @@
                     @endif
                     <div class="contact__item"><small>Где мы</small><b>{{ $site->city }}, {{ $site->region }}</b></div>
                 </div>
-                @if ($site->telegram !== '' || $site->socialLinks() !== [])
-                    <div class="messengers">
-                        @if ($site->telegram !== '')
-                            <a class="btn btn--ghost" href="{{ $site->telegram }}" target="_blank" rel="noopener">Написать в Telegram</a>
-                        @endif
-                        @foreach ($site->socialLinks() as $link)
-                            <a class="btn btn--ghost" href="{{ $link['url'] }}" target="_blank" rel="noopener">{{ $link['label'] }}</a>
-                        @endforeach
-                    </div>
-                @endif
+                <x-messengers />
             </div>
             <x-lead-form :directions="$directions" title="Оставить заявку" />
         </div>

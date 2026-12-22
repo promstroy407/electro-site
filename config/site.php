@@ -19,6 +19,8 @@ return [
     'telegram' => env('SITE_TELEGRAM', ''),
     // Ссылка на канал в MAX: https://max.ru/... Пусто — ссылок на канал нет.
     'max_channel' => env('SITE_MAX_CHANNEL', ''),
+    // Бот компании в MAX для переписки: https://max.ru/... Пусто — кнопки «Написать в MAX» нет.
+    'max_chat' => env('SITE_MAX_CHAT', ''),
     // Группа ВКонтакте: https://vk.ru/... или https://vk.com/... Пусто — ссылок нет.
     'vk' => env('SITE_VK', ''),
     // Номер счётчика Яндекс Метрики (только цифры). Пусто — счётчика на сайте нет.

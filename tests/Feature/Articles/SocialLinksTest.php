@@ -58,3 +58,20 @@ it('не вставляет в ссылки чужие адреса', function (
 
     $this->get('/stati/kak-vybrat-kabel')->assertOk()->assertDontSee('evil.example.com');
 });
+
+it('ставит «Написать в MAX» в контакты главной, страницы «Для дома» и подвал', function (): void {
+    config()->set('site.telegram', '');
+    config()->set('site.max_chat', 'https://max.ru/id121511295425_bot');
+    useSocialLinks('', '');
+
+    $home = (string) $this->get('/')->assertOk()->getContent();
+    preg_match('#<div class="messengers">(.*?)</div>#s', $home, $block);
+
+    expect($block[1] ?? '')->toContain('Написать в MAX')
+        ->toContain('href="https://max.ru/id121511295425_bot"')
+        ->not->toContain('Написать в Telegram');
+
+    $this->get('/dlya-doma')->assertOk()
+        ->assertSee('<small>MAX</small>', false)
+        ->assertSee('href="https://max.ru/id121511295425_bot"', false);
+});
