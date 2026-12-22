@@ -7,7 +7,7 @@ use App\Services\ArticleCatalog;
 it('показывает список всех статей', function (): void {
     $articles = app(ArticleCatalog::class)->all();
 
-    expect($articles)->toHaveCount(37);
+    expect($articles)->toHaveCount(41);
 
     $response = $this->get('/stati')->assertOk();
     foreach ($articles as $article) {

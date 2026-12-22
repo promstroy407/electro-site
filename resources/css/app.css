@@ -1655,9 +1655,11 @@
     line-height: 1.45;
   }
 
+  /* Столбцы не уже 130px: цена остаётся в строку, а длинный текст переносится. */
   .prose th,
   .prose td {
     border: 1px solid var(--line);
+    min-width: 130px;
     padding: 10px 14px;
     text-align: left;
     vertical-align: top;
@@ -1668,9 +1670,6 @@
     font-weight: 800;
   }
 
-  .prose td:last-child {
-    white-space: nowrap;
-  }
 
   .prose .cta {
     background: var(--card);
